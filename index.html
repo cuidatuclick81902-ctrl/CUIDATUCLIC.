@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cuida tu Clic</title>
+  <link rel="icon" type="image/png" href="icon128.png">
+
+  <style>
+    :root{
+      --bg:#071428;
+      --panel:#071a2a;
+      --accent1:#435089;
+      --accent2:#000000;
+      --accent3:#4b3ead;
+      --muted:#b7c4d9;
+      --card:#0d1a2a;
+      --white: #f7fbff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      background: linear-gradient(135deg, #245da7, #1fa791);
+      color: #f5f5f5;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      transition: background 1s ease;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    button{font-family:inherit;cursor:pointer}
+
+    /* Banner */
+    .main-banner{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:48px 18px;
+      background: linear-gradient(135deg, rgba(63,98,255,0.95), rgba(0,194,163,0.95));
+      text-align:center;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .main-banner h1{
+      margin:0;
+      color:white;
+      font-size: clamp(30px, 5vw, 64px);
+      letter-spacing: 1px;
+      font-weight:800;
+      text-transform:uppercase;
+      text-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+
+    /* Navegación */
+    .nav-panel{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+      padding:14px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      position:sticky;
+      top:0;
+      z-index:60;
+      backdrop-filter: blur(10px);
+    }
+    .nav-btn{
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      color:var(--white);
+      border:1px solid rgba(255,255,255,0.04);
+      padding:10px 16px;
+      border-radius:12px;
+      font-weight:700;
+      transition: transform .18s ease, box-shadow .18s;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      min-width:130px;
+      justify-content:center;
+    }
+    .nav-btn:hover{transform:translateY(-6px); box-shadow:0 12px 30px rgba(0,0,0,0.45)}
+    .nav-btn .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(180deg,var(--accent1),var(--accent2));box-shadow:0 3px 8px rgba(0,0,0,0.25)}
+
+    /* Container */
+    .container{max-width:1100px;margin:34px auto;padding:0 18px}
+    section.block{
+      margin:34px 0;
+      padding:22px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    section h2{
+      margin:0 0 8px 0;
+      color:var(--accent3);
+      font-size:1.35rem;
+    }
+    p.lead{color:var(--muted);margin:0 0 12px 0}
+
+    /* Cards */
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:16px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);
+      box-shadow:0 6px 18px rgba(0,0,0,0.45);
+    }
+    .card h4{margin:0 0 8px 0;color:var(--accent2)}
+    .small{font-size:.95rem;color:var(--muted)}
+
+    /* Inicio */
+    .inicio-top{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+    .inicio-left{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:12px}
+    .logo-large{width:140px;height:140px;border-radius:18px;background:rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,0.35)}
+    .logo-large img{width:104px;height:104px;object-fit:contain}
+    .inicio-right{flex:1;min-width:300px}
+
+    /* CARRUSEL MEJORADO */
+    .carousel-wrap{
+      position:relative;
+      overflow:hidden;
+      border-radius:16px;
+      width:100%;
+      max-width:800px;
+      height:500px;
+      margin:20px auto;
+      box-shadow:0 8px 25px rgba(0,0,0,0.3);
+      background:linear-gradient(135deg, #1A73E8, #00C9A7);
+    }
+    .carousel-track{
+      display:flex;
+      height:100%;
+      transition:transform 0.6s ease-in-out;
+    }
+    .carousel-slide{
+      flex:0 0 100%;
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .carousel-slide img{
+      max-width:100%;
+      max-height:100%;
+      object-fit:contain;
+      border-radius:12px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.2);
+    }
+    .carousel-controls{
+      position:absolute;
+      bottom:16px;
+      left:50%;
+      transform:translateX(-50%);
+      display:flex;
+      gap:10px;
+      z-index:10;
+    }
+    .dot-control{
+      width:12px;
+      height:12px;
+      background:rgba(255,255,255,0.3);
+      border-radius:50%;
+      border:none;
+      cursor:pointer;
+      transition:all 0.3s ease;
+    }
+    .dot-control.active{
+      background:linear-gradient(90deg, var(--accent1), var(--accent2));
+      box-shadow:0 0 10px rgba(255,255,255,0.5);
+      transform:scale(1.3);
+    }
+    .dot-control:hover{
+      background:rgba(255,255,255,0.6);
+      transform:scale(1.2);
+    }
+
+    /* Botón */
+    .btn-primary{
+      background:var(--accent1);
+      color:white;
+      border:none;
+      padding:12px 24px;
+      border-radius:10px;
+      font-weight:700;
+      transition:all 0.3s ease;
+    }
+    .btn-primary:hover{
+      background:var(--accent2);
+      transform:translateY(-2px);
+      box-shadow:0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    /* Counters */
+    .counters{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-around;margin-top:8px}
+    .counter{
+      flex:1 1 220px;
+      background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+      padding:16px;
+      border-radius:12px;
+      text-align:center;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .counter .num{font-size:2.2rem;color:var(--accent1);font-weight:800}
+    .counter .label{color:var(--muted);margin-top:6px;font-size:.95rem}
+
+    /* Advice */
+    .advice{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      background:linear-gradient(90deg, rgba(0,194,163,0.10), rgba(255,255,255,0.02));
+      padding:16px;
+      border-radius:12px;
+      border:1px solid rgba(0,194,163,0.06);
+    }
+    .advice p{margin:0;color:var(--white);font-weight:700;flex:1}
+
+    /* Footer */
+    footer{
+      padding:26px;
+      text-align:center;
+      background:linear-gradient(90deg,var(--panel), rgba(10,12,18,0.95));
+      margin-top:40px;
+      border-top:1px solid rgba(255,255,255,0.03);
+    }
+    footer p{margin:0;color:var(--muted);font-size:0.9rem}
+
+    /* Reveal animation */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .inicio-top{flex-direction:column;align-items:center}
+      .carousel-wrap{height:400px}
+    }
+    @media (max-width:520px){
+      .nav-panel{padding:8px;gap:8px}
+      .main-banner h1{font-size:28px}
+      .carousel-wrap{height:300px}
+      .nav-btn{min-width:100px;padding:8px 12px}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="main-banner">
+    <h1>CUIDA TU CLIC</h1>
+  </header>
+
+  <nav class="nav-panel" role="navigation" aria-label="Navegación">
+    <button class="nav-btn" data-target="#inicio"><span class="dot"></span> Inicio</button>
+    <button class="nav-btn" data-target="#quees"><span class="dot"></span> Qué es</button>
+    <button class="nav-btn" data-target="#funciona"><span class="dot"></span> Cómo funciona</button>
+    <button class="nav-btn" data-target="#fraudes"><span class="dot"></span> Fraudes</button>
+    <button class="nav-btn" data-target="#datos"><span class="dot"></span> Datos</button>
+    <button class="nav-btn" data-target="#testimonios"><span class="dot"></span> Testimonios</button>
+    <button class="nav-btn" data-target="#recursos"><span class="dot"></span> Recursos</button>
+    <button class="nav-btn" data-target="#consejo"><span class="dot"></span> Consejo</button>
+    <button class="nav-btn" data-target="#guias"><span class="dot"></span> Guías</button>
+    <button class="nav-btn" data-target="#experiencias"><span class="dot"></span> Comparte</button>
+    <button class="nav-btn" data-target="#descargas"><span class="dot"></span> Descargar</button>
+    <button class="nav-btn" data-target="#contacto"><span class="dot"></span> Contacto</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- INICIO -->
+    <section id="inicio" class="block reveal">
+      <h2>Inicio</h2>
+      <div class="inicio-top">
+        <div class="inicio-left">
+          <div class="logo-large">
+            <img src="icon128.png" alt="Logo Cuida tu Clic">
+          </div>
+        </div>
+
+        <div class="inicio-right">
+          <p class="lead"><strong>Tu dinero vale más que un clic:</strong> protégelo con nuestro aplicativo.</p>
+
+          <!-- CARRUSEL -->
+          <div class="carousel-wrap">
+            <div class="carousel-track" id="carouselTrack">
+              <div class="carousel-slide"><img src="imagen1.png" alt="Interfaz 1"></div>
+              <div class="carousel-slide"><img src="imagen2.png" alt="Interfaz 2"></div>
+              <div class="carousel-slide"><img src="imagen3.png" alt="Interfaz 3"></div>
+              <div class="carousel-slide"><img src="imagen4.png" alt="Interfaz 4"></div>
+              <div class="carousel-slide"><img src="imagen5.png" alt="Interfaz 5"></div>
+              <div class="carousel-slide"><img src="imagen6.png" alt="Interfaz 6"></div>
+              <div class="carousel-slide"><img src="imagen7.png" alt="Interfaz 7"></div>
+              <div class="carousel-slide"><img src="imagen8.png" alt="Interfaz 8"></div>
+            </div>
+            <div class="carousel-controls" id="carouselDots"></div>
+          </div>
+
+          <button class="btn-primary" onclick="scrollToSection('#quees')">Conocer más</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUE ES -->
+    <section id="quees" class="block reveal">
+      <h2>¿Qué es Cuida tu Clic?</h2>
+      <div class="card">
+        <p><strong>Cuida tu Clic</strong> es una herramienta tecnológica de concientización y prevención, desarrollada para proteger a estudiantes y familias de las crecientes estafas financieras digitales. Nace como respuesta a la realidad de que más de la mitad de los usuarios aún tiene un conocimiento limitado sobre fraudes en línea, exponiéndose a riesgos al interactuar en redes sociales y aplicaciones. Nuestro proyecto busca combatir este problema mediante una aplicación y una extensión que emiten recordatorios y alertas oportunas para fomentar hábitos seguros en entornos virtuales.</p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h4>Nuestra Misión</h4>
+          <p class="small">Contribuir activamente a la formación de una cultura de prevención y concientización frente a las estafas financieras, brindando mensajes educativos sobre el cuidado del dinero en entornos digitales.</p>
+        </div>
+        <div class="card">
+          <h4>Nuestro Enfoque</h4>
+          <p class="small">Promover la educación financiera digital y fortalecer las competencias digitales de la comunidad educativa, enfocándonos en la prevención para reducir el riesgo que afecta la economía familiar.</p>
+        </div>
+        <div class="card">
+          <h4>Quiénes lo desarrollan</h4>
+          <p class="small">Proyecto desarrollado por <strong>Kiara Paola Morales Romero</strong> y <strong>Dayana Paola Morales Romero</strong> (I.E. 81902), con la asesoría del docente <strong>Gary Bryan Montenegro Gamboa</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section id="funciona" class="block reveal">
+      <h2>Cómo funciona</h2>
+      <div class="cards">
+        <div class="card">
+          <h4>Versión Windows (Extensión de Google)</h4>
+          <p class="small">Nuestra extensión funciona como un Guardián Digital en Google Chrome. Al activarla reconoce la red social en la que te encuentras (Instagram, TikTok, Facebook) y, mientras navegas, muestra recordatorios específicos cada 2 minutos que alertan sobre fraudes comunes en esa plataforma (por ejemplo, advertencias sobre estafas en Marketplace de Facebook).</p>
+        </div>
+        <div class="card">
+          <h4>Versión Android (Aplicativo)</h4>
+          <p class="small">La versión Android es un Asistente Personal de Seguridad Financiera. Solicita permisos de notificación y tu nombre, saluda según la hora, muestra frases motivacionales cada 15 segundos, permite activar/desactivar prevención, probar recordatorios, y elegir intervalos (2, 5, 10 minutos o 1 hora). Además incluye estadísticas, logros y un quiz diario de 10 preguntas.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h4>Panel de protección (resumen)</h4>
+        <p class="small"><strong>Estadísticas:</strong> consejos enviados, notificaciones abiertas, días de protección y favoritos. <strong>Logros:</strong> 23 logros desbloqueables (ej: Centena de Recordatorios, Guardián Nocturno). <strong>Quiz:</strong> 10 preguntas, 5 minutos.</p>
+      </div>
+    </section>
+
+    <!-- FRAUDES -->
+    <section id="fraudes" class="block reveal">
+      <h2>Fraudes financieros más comunes y actuales</h2>
+      <div class="cards">
+        <div class="card">
+          <h4>Marketplace y compras fraudulentas</h4>
+          <p class="small">Venta en redes donde el producto nunca llega tras el pago; cuentas que desaparecen luego de recibir dinero.</p>
+        </div>
+        <div class="card">
+          <h4>Suplantación de identidad (WhatsApp)</h4>
+          <p class="small">Mensajes urgentes de supuestos familiares pidiendo dinero; cuentas hackeadas que piden préstamos.</p>
+        </div>
+        <div class="card">
+          <h4>Ofertas de empleo / dinero fácil</h4>
+          <p class="small">Promesas de altísimas ganancias que exigen pago previo por inscripción o supuestos materiales.</p>
+        </div>
+        <div class="card">
+          <h4>Phishing / enlaces engañosos</h4>
+          <p class="small">Enlaces que imitan páginas oficiales para robar contraseñas o datos bancarios. (La curiosidad impulsa clics en enlaces sospechosos).</p>
+        </div>
+        <div class="card">
+          <h4>Rifas y sorteos falsos</h4>
+          <p class="small">Sorteos que solicitan aportes económicos y no existen realmente.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section id="testimonios" class="block reveal">
+      <h2>Experiencias y resultados</h2>
+      <p class="lead">La voz de nuestros usuarios: protección comprobada. Resultados obtenidos en entrevistas y pruebas.</p>
+      <div class="cards">
+        <div class="card">
+          <h4>Usabilidad</h4>
+          <p class="small">95% de estudiantes y 85% de padres destacaron la interfaz como clara y su instalación como sencilla.</p>
+        </div>
+        <div class="card">
+          <h4>Eficacia</h4>
+          <p class="small">100% declaró que la app les ayudó a desconfiar de ofertas engañosas.</p>
+        </div>
+        <div class="card">
+          <h4>Impacto</h4>
+          <p class="small">98% consideró los recordatorios útiles; calificación promedio 9/10.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATOS -->
+    <section id="datos" class="block reveal">
+      <h2>Datos y estadísticas reales</h2>
+      <p class="lead">Los números no mienten: la prevención es urgente.</p>
+
+      <div class="counters">
+        <div class="counter">
+          <div class="num" id="num_estudiantes">0</div>
+          <div class="label">73% estudiantes</div>
+        </div>
+        <div class="counter">
+          <div class="num" id="num_padres">0</div>
+          <div class="label">57% padres</div>
+        </div>
+        <div class="counter">
+          <div class="num" id="num_perdidas_padres">S/ 0</div>
+          <div class="label">Pérdidas estimadas (padres)</div>
+        </div>
+        <div class="counter">
+          <div class="num" id="num_perdidas_est">S/ 0</div>
+          <div class="label">Pérdidas estimadas (estudiantes)</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <p class="small">Fuente: encuestas internas del proyecto (valores estimados). Ajusta los números si lo deseas en el código.</p>
+      </div>
+    </section>
+
+    <!-- CONSEJO -->
+    <section id="consejo" class="block reveal">
+      <h2>Consejo de prevención del día</h2>
+      <div class="advice">
+        <p id="consejoDiario">Cargando consejo...</p>
+        <button class="btn-primary" onclick="mostrarConsejo()">Ver otro consejo</button>
+      </div>
+      <p style="margin-top:10px;color:var(--muted)" class="small">Ejemplos: "Si la oferta es demasiado buena, verifica la fuente"; "No compartas códigos"; "Revisa la ortografía del enlace".</p>
+    </section>
+
+    <!-- RECURSOS -->
+    <section id="recursos" class="block reveal">
+      <h2>Recursos y libros recomendados</h2>
+      <div class="cards">
+        <div class="card">
+          <h4>Para docentes</h4>
+          <p class="small">Guía de Ciberseguridad Educativa — materiales y actividades para clase.</p>
+          <p class="small"><a href="https://www.sbs.gob.pe/portals/3/educacion-financiera-pdf/Cartilla-estafas-financieras-digitales.pdf" target="_blank" style="color:var(--accent2);text-decoration:underline">Ver / Descargar PDF</a></p>
+        </div>
+        <div class="card">
+          <h4>Para estudiantes</h4>
+          <p class="small">Manual Joven Antifraude Digital — ejercicios y tests.</p>
+          <p class="small"><a href="https://www.ccm.edu/wp-content/uploads/2024/03/Guia-para-estudiantes-Fraudes-y-Estafas.pdf" target="_blank" style="color:var(--accent2);text-decoration:underline">Ver / Descargar PDF</a></p>
+        </div>
+        <div class="card">
+          <h4>Para padres</h4>
+          <p class="small">Hablemos de Internet en Familia — estrategias de supervisión respetuosa.</p>
+          <p class="small"><a href="https://competition-bureau.canada.ca/sites/default/files/attachments/2022/CB-LBBS2-ES.pdf" target="_blank" style="color:var(--accent2);text-decoration:underline">Ver / Descargar PDF</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUIAS -->
+    <section id="guias" class="block reveal">
+      <h2>Guías educativas</h2>
+      <div class="cards">
+        <div class="card">
+          <h4>Para docentes</h4>
+          <p class="small">"Integrando la Prevención: Una Cátedra de Ciberseguridad" — actividades: debates, dramatizaciones, análisis de casos reales.</p>
+        </div>
+        <div class="card">
+          <h4>Para estudiantes</h4>
+          <p class="small">"Aprende, Detecta y Defiende" — preguntas guía: ¿Quién lo envía? ¿Por qué me lo pide? ¿Es urgente?</p>
+        </div>
+        <div class="card">
+          <h4>Para padres</h4>
+          <p class="small">"Crianza Digital Segura" — cómo supervisar y dialogar sin invadir la privacidad.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCIAS -->
+    <section id="experiencias" class="block reveal">
+      <h2>¡Tu experiencia nos fortalece!</h2>
+      <div class="card">
+        <p class="small">Las historias reales son la herramienta más poderosa contra el fraude. Si tú o un familiar han sido víctimas, compártenos tu caso (anónimo). Usaremos la retroalimentación para mejorar los recordatorios.</p>
+        <div style="margin-top:12px">
+          <iframe src="https://forms.gle/LT6CMt15ZMYL4RZz5" width="100%" height="600" style="border:0;border-radius:8px">Cargando formulario...</iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESCARGAS -->
+    <section id="descargas" class="block reveal">
+      <h2>Descarga el aplicativo</h2>
+      <div class="cards">
+        <div class="card">
+          <h4>Versión Android en Play Store</h4>
+          <p class="small">Instala el aplicativo en tu celular Android.</p>
+          <button class="btn-primary" onclick="window.open('https://play.google.com/store/apps/details?id=com.bkd.cuidatuclick_recordatorios','_blank')">Instalar la app</button>
+        </div>
+        <div class="card">
+          <h4>Versión Windows / Extensión</h4>
+          <p class="small">Instala la extensión para Google Chrome y recibe recordatorios mientras navegas.</p>
+          <button class="btn-primary" onclick="window.open('https://drive.google.com/drive/folders/1ZxCoI7-nW3pZGONXZDFnkpY_A9n_nMN_?usp=sharing','_blank')">Descargar Extensión</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="block reveal">
+      <h2>Contacto y redes</h2>
+      <div class="cards">
+        <div class="card">
+          <h4>Correo</h4>
+          <p class="small"><a href="mailto:cuidatuclic81902@gmail.com" style="color:var(--accent2);text-decoration:underline">cuidatuclic81902@gmail.com</a></p>
+        </div>
+        <div class="card">
+          <h4>Redes Sociales</h4>
+          <p class="small">
+            <a href="https://www.instagram.com/cuida_tu_clic?igsh=dGM4ZmxiOHJiMXEy" target="_blank" style="color:var(--accent2);text-decoration:underline;display:block;margin-bottom:8px">📱 Instagram</a>
+            <a href="https://www.facebook.com/share/19vd7tPf6X/" target="_blank" style="color:var(--accent2);text-decoration:underline;display:block;margin-bottom:8px">👥 Facebook</a>
+            <a href="https://www.tiktok.com/@cuida_tu_clic?_t=ZS-90JfhLX17kW&_r=1" target="_blank" style="color:var(--accent2);text-decoration:underline;display:block">🎵 TikTok</a>
+          </p>
+        </div>
+        <div class="card">
+          <h4>Institución</h4>
+          <p class="small">I.E. 81902 — Proyecto desarrollado por estudiantes bajo la asesoría del Prof. Gary Bryan Montenegro Gamboa.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Cuida tu Clic – Proyecto regional de seguridad digital. Desarrollado por Kiara Paola Morales Romero y Dayana Paola Morales Romero. Asesor: Gary Bryan Montenegro Gamboa. I.E. 81902.</p>
+  </footer>
+
+  <script>
+    // Smooth scroll
+    function scrollToSection(selector) {
+      document.querySelector(selector).scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => scrollToSection(btn.dataset.target));
+    });
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, {threshold: 0.12});
+    reveals.forEach(r => observer.observe(r));
+
+    // CARRUSEL
+    const track = document.getElementById('carouselTrack');
+    const slides = Array.from(track.children);
+    const dotsContainer = document.getElementById('carouselDots');
+    const slideCount = slides.length;
+    let currentIndex = 0;
+    let autoplayInterval;
+
+    // Crear puntos de navegación
+    function createDots() {
+      for(let i = 0; i < slideCount; i++) {
+        const dot = document.createElement('button');
+        dot.classList.add('dot-control');
+        if(i === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsContainer.appendChild(dot);
+      }
+    }
+
+    // Ir a un slide específico
+    function goToSlide(index) {
+      currentIndex = index;
+      track.style.transform = `translateX(-${index * 100}%)`;
+      updateDots();
+    }
+
+    // Actualizar puntos activos
+    function updateDots() {
+      const dots = Array.from(dotsContainer.children);
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentIndex);
+      });
+    }
+
+    // Siguiente slide
+    function nextSlide() {
+      const next = (currentIndex + 1) % slideCount;
+      goToSlide(next);
+    }
+
+    // Autoplay
+    function startAutoplay() {
+      autoplayInterval = setInterval(nextSlide, 5000);
+    }
+
+    function stopAutoplay() {
+      clearInterval(autoplayInterval);
+    }
+
+    // Pausar al pasar el mouse
+    track.parentElement.addEventListener('mouseenter', stopAutoplay);
+    track.parentElement.addEventListener('mouseleave', startAutoplay);
+
+    // Inicializar carrusel
+    createDots();
+    startAutoplay();
+
+    // CONTADORES ANIMADOS
+    const COUNTS = {
+      estudiantes_pct: 73,
+      padres_pct: 57,
+      perdidas_padres: 21550,
+      perdidas_est: 5975
+    };
+
+    function animateCounter(element, target, options = {}) {
+      const duration = options.duration || 6000;
+      const isCurrency = options.currency;
+      const isPercent = options.percent;
+      let start = 5000;
+      let startTime = null;
+
+      function step(timestamp) {
+        if(!startTime) startTime = timestamp;
+        const progress = Math.min((timestamp - startTime) / duration, 1);
+        const current = Math.floor(progress * target);
+        
+        if(isCurrency) {
+          element.textContent = 'S/ ' + current.toLocaleString('es-PE');
+        } else if(isPercent) {
+          element.textContent = current + '%';
+        } else {
+          element.textContent = current.toLocaleString('es-PE');
+        }
+
+        if(progress < 1) {
+          requestAnimationFrame(step);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    // CONSEJOS ALEATORIOS
+    const consejos = [
+      "Si la oferta es demasiado buena para ser real, verifica la fuente.",
+      "Nunca compartas códigos de verificación ni contraseñas.",
+      "Revisa la ortografía de los enlaces (ej: Facebok ≠ Facebook).",
+      "Confirma por otra vía antes de enviar dinero.",
+      "Activa verificación en dos pasos en tus cuentas.",
+      "Desconfía de mensajes urgentes que piden dinero.",
+      "No hagas clic en enlaces de remitentes desconocidos.",
+      "Verifica la URL antes de ingresar datos personales.",
+      "Las entidades bancarias nunca piden contraseñas por correo.",
+      "Si algo parece sospechoso, probablemente lo sea."
+    ];
+
+    function mostrarConsejo() {
+      const randomIndex = Math.floor(Math.random() * consejos.length);
+      document.getElementById('consejoDiario').textContent = consejos[randomIndex];
+    }
+
+    // Inicializar cuando cargue la página
+    window.addEventListener('load', () => {
+      // Animar contadores después de un pequeño delay
+      setTimeout(() => {
+        animateCounter(
+          document.getElementById('num_estudiantes'),
+          COUNTS.estudiantes_pct,
+          {percent: true, duration: 1600}
+        );
+        animateCounter(
+          document.getElementById('num_padres'),
+          COUNTS.padres_pct,
+          {percent: true, duration: 1600}
+        );
+        animateCounter(
+          document.getElementById('num_perdidas_padres'),
+          COUNTS.perdidas_padres,
+          {currency: true, duration: 1600}
+        );
+        animateCounter(
+          document.getElementById('num_perdidas_est'),
+          COUNTS.perdidas_est,
+          {currency: true, duration: 1600}
+        );
+        
+        // Mostrar consejo inicial
+        mostrarConsejo();
+      }, 600);
+    });
+  </script>
+</body>
+</html>
